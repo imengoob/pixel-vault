@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d3d"/><stop offset="1" stop-color="#0b0620"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#g)"/>
+<g transform="translate(0,-60)"><polygon points="270,260 201,281 235,345 171,311 150,380 129,311 65,345 99,281 30,260 99,239 65,175 129,209 150,140 171,209 235,175 201,239" fill="#ffd23f"/></g>
+<rect y="300" width="300" height="100" fill="#0b0620" opacity=".75"/>
+<text x="150" y="342" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="26" fill="#fff">PIXEL</text>
+<text x="150" y="372" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="22" fill="#ffd23f">BRAWLERS</text>
+</svg>

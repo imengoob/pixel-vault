@@ -1,0 +1,314 @@
+:root {
+  --bg: #0b0620;
+  --bg-2: #130a33;
+  --panel: #1a0f45;
+  --line: #3a2a7a;
+  --text: #efeaff;
+  --muted: #9d90cf;
+  --pink: #ff3da6;
+  --cyan: #2ef2ff;
+  --yellow: #ffd23f;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 61, 166, 0.18), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(46, 242, 255, 0.14), transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+/* grille rétro en fond */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(58, 42, 122, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 42, 122, 0.25) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.eyebrow {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.65rem;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  margin: 0 0 14px;
+}
+.hero h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1.8rem, 6vw, 3.4rem);
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 3px 3px 0 var(--pink);
+}
+.hero h1 span {
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--cyan);
+}
+.tagline {
+  color: var(--muted);
+  margin: 18px 0 22px;
+}
+.stats {
+  display: inline-flex;
+  gap: 14px;
+}
+.stat {
+  border: 2px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 10px 22px;
+  display: flex;
+  flex-direction: column;
+}
+.stat b {
+  font-size: 1.25rem;
+  color: var(--cyan);
+}
+.stat span {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.panel {
+  position: sticky;
+  top: 20px;
+}
+
+/* ---------- Formulaires ---------- */
+.form {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 6px 6px 0 rgba(255, 61, 166, 0.35);
+}
+.form--edit {
+  border-color: var(--yellow);
+  box-shadow: 6px 6px 0 rgba(255, 210, 63, 0.35);
+}
+.form h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.8rem;
+  margin: 0 0 4px;
+  color: var(--yellow);
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.form input {
+  background: var(--bg-2);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.form input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(46, 242, 255, 0.2);
+}
+.form__row {
+  display: flex;
+  gap: 10px;
+}
+.form__row .btn {
+  flex: 1;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--primary {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 4px 0 #a31a6c;
+}
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+.btn--edit {
+  background: transparent;
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.btn--edit:hover {
+  background: rgba(46, 242, 255, 0.12);
+}
+.btn--delete {
+  background: transparent;
+  border-color: var(--pink);
+  color: var(--pink);
+}
+.btn--delete:hover {
+  background: rgba(255, 61, 166, 0.14);
+}
+
+/* ---------- Cartes ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+.card {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.card:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  border-color: var(--cyan);
+  box-shadow: 0 12px 0 -4px rgba(46, 242, 255, 0.25);
+}
+.card--editing {
+  border-color: var(--yellow);
+}
+.card__cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-2);
+}
+.card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(11, 6, 32, 0.85);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.card__body {
+  padding: 14px 16px 6px;
+  flex: 1;
+}
+.card__body h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+.genre {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.price {
+  margin: 10px 0 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  color: var(--yellow);
+}
+.card__actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+.card__actions .btn {
+  flex: 1;
+  padding: 8px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Vide / footer ---------- */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+.empty p {
+  font-family: "Press Start 2P", monospace;
+  color: var(--pink);
+  font-size: 1.2rem;
+}
+.empty span {
+  color: var(--muted);
+}
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    position: static;
+  }
+}
